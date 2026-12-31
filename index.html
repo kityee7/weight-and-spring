@@ -78,6 +78,9 @@ svg .sm{font-size:16px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}sv
 .row{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;margin:0 0 8px}.row .seg{margin:0;gap:6px;flex-wrap:nowrap}.row .seg button{min-height:46px;min-width:0;padding:2px 4px;font-size:.98rem;line-height:1.15}
 .cmp{width:100%;border-collapse:collapse;background:#fff;margin:0 0 14px;font-size:1rem;line-height:1.35}.cmp th,.cmp td{border:1.5px solid var(--line);padding:8px;text-align:left;vertical-align:top}.cmp thead th{background:var(--ink);color:#fff}
 .dots.d7{grid-template-columns:repeat(7,1fr)}
+.eq{padding:0 0 8px;overflow:hidden}.eq .nm{display:block;background:var(--ink);color:#fff;font:700 1.05rem/1.3 "Atkinson Hyperlegible",Verdana,sans-serif;padding:7px 8px;margin-bottom:7px}.eq .wd{display:block;font:1rem/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;padding:2px 10px 0}
+.sym{list-style:none;margin:0 0 16px;padding:0;background:#fff;border:2px solid var(--line);border-radius:10px}.sym li{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;padding:5px 12px}.sym li+li{border-top:1px solid var(--grid)}.sym .m{font-size:1.3rem}
+svg .xs{font-size:13px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
 </style>
 </head>
 <body>
@@ -116,6 +119,8 @@ const FB='<div class="fb" id="fb" role="status"></div>',FIND='<h2>Things to disc
 const wipe=L=>$('#wipe').onclick=()=>{L.forEach(x=>delete found[x[0]]);try{localStorage.setItem(KEY,JSON.stringify(found))}catch(e){}list(L)};
 const press=(id,on)=>$(id).setAttribute('aria-pressed',!!on);
 
+const sb=(a,b)=>`<i>${a}</i>${b?`<sub>${b}</sub>`:''}`,card=(n,f,w='',z=1.35)=>`<div class="eq m" style="font-size:${z}rem"><b class="nm">${n}</b>${f}<span class="wd">${w}</span></div>`;
+const sym=L=>`<h2>What the symbols mean</h2><ul class="sym">${L.map(([s,n,c])=>`<li><span class="m" style="color:${c||'inherit'}">${s}</span><span>${n}</span></li>`).join('')}</ul>`;
 const COL={T:'#1c9a50',g:'#2f55e0',e:'#d6336c',F:'#7a45c9',f:'#e07b00'},CP='#0a7a3c',CN='#c81e1e',CZ='#5b3fc4';
 const tsp=(a,b='')=>`<tspan class="it">${a}</tspan>${b?`<tspan dy="5" font-size="14">${b}</tspan>`:''}`;
 function arrow(x,y,ux,uy,L,c,w=6){const X=x+ux*L,Y=y+uy*L,h=Math.min(16,L*.6),px=-uy,py=ux;return `<path d="M${x} ${y}L${X-ux*h*.8} ${Y-uy*h*.8}" stroke="${c}" stroke-width="${w}"/><path d="M${X} ${Y}L${X-ux*h+px*h*.55} ${Y-uy*h+py*h*.55}L${X-ux*h-px*h*.55} ${Y-uy*h-py*h*.55}Z" fill="${c}"/>`}
@@ -127,14 +132,14 @@ const sky=(c='#e4f1fb',g='#cfd9e6',y=236)=>`<rect width="400" height="300" fill=
 
 const rect=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${c}" ${o}/>`;
 const coil=(x0,y0,x1,y1,n=8,r=9,c='#d6336c')=>{const L=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/L,uy=(y1-y0)/L;let z=`M${x0} ${y0}`;for(let i=0;i<n*2;i++){const q=L*(i+.5)/(n*2),k=i%2?r:-r;z+=`L${x0+ux*q-uy*k} ${y0+uy*q+ux*k}`}return `<path d="${z}L${x1} ${y1}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`};
-const ubar=(v,y,name)=>{const w=lim(v,-1,1)*150;return rect(42,y,316,28,'#fff',`rx="8" ${PEN}`)+rect(w<0?200+w:200,y+4,Math.abs(w),20,w<0?CN:CP)+`<path d="M200 ${y-5}V${y+33}" stroke="#14213d" stroke-width="3"/>`+(Math.abs(w)<2.5?`<circle cx="200" cy="${y+14}" r="7" fill="${CZ}"/>`:'')+txt(20,y+14,'−')+txt(380,y+14,'+')+txt(w>1?121:279,y+14,name)};
+const ubar=(v,y,name)=>{const w=lim(v,-1,1)*150;return rect(42,y,316,28,'#fff',`rx="8" ${PEN}`)+rect(w<0?200+w:200,y+4,Math.abs(w),20,w<0?CN:CP)+`<path d="M200 ${y-5}V${y+33}" stroke="#14213d" stroke-width="3"/>`+(Math.abs(w)<2.5?`<circle cx="200" cy="${y+14}" r="7" fill="${CZ}"/>`:'')+txt(20,y+14,'−')+txt(380,y+14,'+')+txt(w>1?121:279,y+14,name,'sm')};
 const face=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${PEN}/><circle cx="${x-r*.35}" cy="${y-r*.15}" r="2.4"/><circle cx="${x+r*.35}" cy="${y-r*.15}" r="2.4"/><path d="M${x-r*.35} ${y+r*.3}q${r*.35} ${r*.35} ${r*.7} 0" fill="none" stroke="#14213d" stroke-width="2"/>`;
 const tag=(c,t)=>`<span class="${c}">${t}</span>`,word=u=>Math.abs(u)<.02?tag('z','= 0'):u>0?tag('p','is positive'):tag('n','is negative');
 // ---------- weight ----------
 const DW=[
  ['down','Get positive work from the weight.','The ball moved down, the same way as the weight. The weight helped the motion.'],
  ['up','Get negative work from the weight.','The ball moved up, against the weight. Lifting always gives negative work of the weight.'],
- ['side','Move the ball far but keep the work at zero.','Sideways motion is perpendicular to the weight. Only the height counts.'],
+ ['side','Move the ball far sideways. Keep it on the dashed line.','Sideways motion is perpendicular to the weight. Only the height counts.'],
  ['trip','Take a long trip, then come back to the height of 1.','The ups and downs cancelled. The path does not matter. Only the start height and the end height matter.']];
 let P={x:130,y:140},Q={x:130,y:140},way=[],len=0,hold=false;
 function wDraw(){
@@ -146,14 +151,14 @@ function wDraw(){
  g+=`<circle cx="${P.x}" cy="${P.y}" r="17" fill="#fff" stroke="#8f9bb0" stroke-width="3" stroke-dasharray="4 4"/>`+txt(P.x,P.y,'1','sm');
  if(Math.abs(dz)>3){const c=u>0?CP:CN,s=dz>0?-1:1;g+=arrow(352,P.y,0,s,Math.abs(dz),c,6)+txt(372,(P.y+Q.y)/2,'Δ'+tsp('z'))}
  const near=Math.abs(P.y-Q.y)<20;g+=txt(44,P.y-11+(near&&P.y>Q.y?22:0),tsp('z','1'))+txt(44,Q.y-11+(near&&Q.y>=P.y?22:0),tsp('z','2'));
- g+=face(Q.x,Q.y,17,'#f7b500')+arrow(Q.x,Q.y+17,0,1,44,COL.g,5)+txt(Q.x+20,Q.y+52,tsp('W'));
- show(g+ubar(u,272,'work, '+tsp('U','w')))}
+ g+=face(Q.x,Q.y,17,'#f7b500')+arrow(Q.x,Q.y+17,0,1,44,COL.g,5)+txt(Q.x+(Q.x>250?-12:12),Q.y+50,'weight '+tsp('W'),'sm',Q.x>250?'end':'start');
+ show(g+ubar(u,272,'work of weight '+tsp('U','w')))}
 function wText(){
  const u=(Q.y-P.y)/100;$('#eq').innerHTML=`<i>U</i><sub>w</sub> = −<i>W</i>(<i>z</i><sub>2</sub> − <i>z</i><sub>1</sub>) ${word(u)}`;
  $('#say').innerHTML=Math.abs(u)<.02?(len<10?'The ball has not moved yet.':'2 is at the same height as 1. <b>The weight did zero work in total.</b>'):u>0?'2 is lower than 1. <b class="pos">The ball went down with the weight.</b>':'2 is higher than 1. <b class="neg">The ball went up against the weight.</b>'}
 function weightTab(){
  VH=310;label='A ball that can be moved up, down and sideways with its weight arrow';way=[[P.x,P.y]];
- $('#panel').innerHTML=`<p class="lead"><b>Drag the ball anywhere.</b> Watch the work done by the weight.</p><div class="eq m" id="eq" style="font-size:1.35rem"></div><p class="say" id="say"></p>${FB}<div class="seg"><button id="here">Make this the new 1</button><button id="back">Start again</button></div>${FIND}`;
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the ball anywhere.</b> Watch the work done by the weight.</p><div class="seg"><button id="here">Make this the new 1</button><button id="back">Start again</button></div>${card('Work of a Weight','<span id="eq"></span>','work = − weight × change in height')}<p class="say" id="say"></p>${FB}${FIND}${sym([[sb('U','w'),'Work done by the weight'],[sb('W'),'Weight of the ball, <i>mg</i>',COL.g],[sb('z','1'),'Height at the start, position 1'],[sb('z','2'),'Height at the end, position 2'],['Δ<i>z</i>','Change in height, <i>z</i><sub>2</sub> − <i>z</i><sub>1</sub>']])}`;
  const zero=()=>{way=[[Q.x,Q.y]];len=0;wText()};
  $('#here').onclick=()=>{P={...Q};zero()};$('#back').onclick=()=>{P={x:130,y:140};Q={...P};zero()};
  down=(x,y)=>Math.hypot(x-Q.x,y-Q.y)<50;
@@ -175,20 +180,20 @@ function sDraw(){
  g+=coil(26,fy-28,x-24,fy-28,9,13)+`<g>${box(x,fy-23,0,'#f0a63a',48,44)}</g>`;
  g+=`<path d="M${S0+s1} ${fy-52}V${fy+22}" stroke="#14213d" stroke-width="2" stroke-dasharray="3 4"/>`+txt(S0+s1,fy+12,'1','sm');
  if(Math.abs(s2-s1)>14)g+=txt(x,fy+12,'2','sm');
- if(Math.abs(s2)>4)g+=arrow(x,fy-58,-Math.sign(s2),0,16+Math.abs(s2)*.6,COL.e,6)+txt(x-Math.sign(s2)*(34+Math.abs(s2)*.6),fy-58,tsp('F','s'));
+ if(Math.abs(s2)>4)g+=arrow(x,fy-58,-Math.sign(s2),0,16+Math.abs(s2)*.6,COL.e,6)+txt(x-Math.sign(s2)*(24+Math.abs(s2)*.6),fy-58,'spring force '+tsp('F','s'),'sm',s2>0?'end':'start');
  // force graph under the block. The s axis lines up with the block above
  const F=s=>gy+s*k;                         // pulling back is drawn below the axis
  const part=(a,b)=>{if(Math.abs(b-a)<1)return'';const helps=(a+b)/2*(b-a)<0;return `<path d="M${S0+a} ${gy}L${S0+a} ${F(a)}L${S0+b} ${F(b)}L${S0+b} ${gy}Z" fill="${helps?CP:CN}" opacity=".45"/>`};
  g+=s1*s2<0?part(s1,0)+part(0,s2):part(s1,s2);
- g+=`<path d="M${S0-SM-14} ${gy}H${S0+SM+18}" stroke="#14213d" stroke-width="2.5"/><path d="M${S0-SM} ${F(-SM)}L${S0+SM} ${F(SM)}" stroke="${COL.e}" stroke-width="4"/>`+txt(S0+SM+32,gy,tsp('s'))+txt(62,164,tsp('F','s')+' graph','','middle');
+ g+=`<path d="M${S0-SM-14} ${gy}H${S0+SM+18}" stroke="#14213d" stroke-width="2.5"/><path d="M${S0-SM} ${F(-SM)}L${S0+SM} ${F(SM)}" stroke="${COL.e}" stroke-width="4"/>`+txt(S0+SM+30,gy-15,'stretch '+tsp('s'),'sm')+txt(8,158,'spring force','sm','start')+txt(8,177,'graph','sm','start');
  g+=`<path d="M${x} ${fy+24}V${F(s2)}" stroke="#8f9bb0" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="${x}" cy="${F(s2)}" r="7" fill="${COL.e}" ${PEN}/>`;
- show(g+ubar(Us(),300,'work, '+tsp('U','s')))}
+ show(g+ubar(Us(),300,'work of spring '+tsp('U','s')))}
 function sText(){
  const u=Us();$('#eq').innerHTML=`<i>U</i><sub>s</sub> = −(½<i>ks</i><sub>2</sub><sup>2</sup> − ½<i>ks</i><sub>1</sub><sup>2</sup>) ${word(u)}`;
  $('#say').innerHTML=Math.abs(s2-s1)<2?'The block is still at 1.':Math.abs(u)<.02?'2 is as far from the natural length as 1. <b>The green area and the red area are equal.</b>':u>0?'2 is closer to the natural length. <b class="pos">The spring helped the motion.</b>':'2 is further from the natural length. <b class="neg">The spring resisted the motion.</b>'}
 function springTab(){
  VH=340;label='A block on a spring with a force graph below';s1=s2=0;
- $('#panel').innerHTML=`<p class="lead"><b>Drag the block.</b> The shaded area is the work done by the spring.</p><div class="eq m" id="eq" style="font-size:1.25rem"></div><p class="say" id="say"></p>${FB}<div class="seg"><button id="a">Start stretched</button><button id="b">Start at 0</button><button id="c">Start squeezed</button></div><p><b>Green:</b> the spring helps the motion. <b>Red:</b> the spring resists it.</p>${FIND}`;
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the block.</b> The shaded area is the work done by the spring.</p><div class="seg"><button id="a">Start stretched</button><button id="b">Start at 0</button><button id="c">Start squeezed</button></div>${card('Work of a Spring','<span id="eq"></span>','work = − (spring energy at 2 − spring energy at 1)',1.25)}<p class="say" id="say"></p>${FB}<p><b>Green:</b> the spring helps the motion. <b>Red:</b> the spring resists it.</p>${FIND}${sym([[sb('U','s'),'Work done by the spring'],[sb('F','s'),'Spring force, <i>ks</i>',COL.e],[sb('k'),'Spring stiffness'],[sb('s','1'),'Stretch or squeeze at the start'],[sb('s','2'),'Stretch or squeeze at the end']])}`;
  const at=(q,v)=>$(q).onclick=()=>{s1=s2=v;sText()};at('#a',85);at('#b',0);at('#c',-85);
  let dx=0;down=(x,y)=>{dx=x-(S0+s2);return y<140&&Math.abs(dx)<48};
  move=x=>{s2=lim(x-dx-S0,-SM,SM);for(const q of[0,s1,-s1])if(Math.abs(s2-q)<4)s2=q;sText()};
