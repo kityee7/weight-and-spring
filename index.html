@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work of a Weight and a Spring</title>
+<meta name="description" content="Move a ball and stretch a spring to see when the work is positive, negative or zero. Dynamics, Chapter 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--soft:#50607f;--red:#d90f0f;--blue:#1717c9;--page:#e9f0fa;--grid:#d5e3f5;--line:#a9bbd6;--peach:#fde6d3;--good:#0a6b35;--goodbg:#dff5e7;--badbg:#fde3e3;--bad:#a80d0d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+header{padding:10px 16px 6px;max-width:1160px;margin:auto}
+h1{font-size:1.12rem;line-height:1.2;margin:0;color:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:2px solid var(--blue)}
+nav div{display:grid;grid-template-columns:repeat(2,1fr);max-width:1160px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+nav button{min-height:52px;border:0;background:none;font-weight:700;padding:0 2px;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+main{max-width:1160px;margin:auto;display:grid}
+.fig{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.fig svg{display:block;width:100%;height:auto;max-height:52vh;user-select:none;-webkit-user-select:none}
+.panel{padding:14px 16px 40px;min-width:0}
+.panel h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.btn{flex:1 1 0;min-height:52px;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m,i{font-family:"STIX Two Text",Cambria,Georgia,serif}
+.m{font-size:1.18em}
+sub{font-size:.7em;line-height:0}
+.fb{padding:12px;border-radius:4px;margin:0 0 12px}
+.fb:empty{display:none}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.info{background:var(--peach)}
+.fb div+div{margin-top:6px}
+footer{max-width:1160px;margin:auto;padding:0 16px 28px;color:var(--soft);font-size:1rem}
+svg text{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:21px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+@media(min-width:860px){
+ header{padding:22px 24px 14px}h1{font-size:1.9rem}
+ main{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:28px;padding:24px;align-items:start}
+ .fig{border:1px solid var(--line);position:sticky;top:78px}.fig svg{max-height:calc(100vh - 110px)}
+ .panel{padding:0}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:859px){
+ main{grid-template-columns:1fr 1fr}.fig{position:sticky;top:54px;align-self:start}.fig svg{max-height:calc(100vh - 56px)}nav button{min-height:46px}
+}
+.r{color:var(--red)}.b{color:var(--blue)}
+svg .it{font-style:italic}svg .tr{fill:var(--red)}svg .tb{fill:var(--blue)}
+.seg{margin-bottom:10px}
+.wide{width:100%;margin-bottom:12px}
+[hidden]{display:none!important}
+.fig{line-height:0}#touch{position:absolute;inset:0;touch-action:none;cursor:grab}
+.seg button{font-weight:700}.seg small{display:block;font-weight:400;font-size:.9rem;line-height:1.2}
+.lead{font-size:1.15rem}
+svg .sm{font-size:16px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}svg text.wh{fill:#fff;stroke:none}
+.eq{background:#fff;border:2px solid var(--line);border-radius:10px;text-align:center;font-size:1.6rem;padding:8px;margin:0 0 12px;line-height:1.3}
+.eq .p,.pos{color:#0a7a3c}.eq .n,.neg{color:#c81e1e}.eq .z,.zer{color:#5b3fc4}
+.say{min-height:3.2em}
+.ways{list-style:none;padding:0;margin:0 0 14px}.ways li{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px 10px 48px;margin-bottom:8px;position:relative}
+.ways li:before{content:"?";position:absolute;left:11px;top:9px;width:27px;height:27px;line-height:27px;border-radius:50%;text-align:center;font-weight:700;background:var(--line);color:#fff}
+.ways .yes{border-color:#5b3fc4;background:#efeafd}.ways .yes:before{content:"✓";background:#5b3fc4}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 12px}.dots button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:0;font-weight:700}
+.dots [aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+.dots .P,.bin .P{background:#0a7a3c;color:#fff;border-color:#0a7a3c}.dots .N,.bin .N{background:#c81e1e;color:#fff;border-color:#c81e1e}.dots .Z,.bin .Z{background:#5b3fc4;color:#fff;border-color:#5b3fc4}
+.bin{border:2px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px;overflow:hidden}.bin b{display:block;padding:6px 12px}.bin p{margin:0;padding:8px 12px;min-height:42px}
+.fb.P{background:var(--goodbg);color:var(--good)}.fb.N{background:var(--badbg);color:var(--bad)}.fb.Z{background:#efeafd;color:#40299c}
+.guess button{font-size:1.15rem;min-height:60px}.guess small{font-size:.85rem}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;padding:0;list-style:none}.key span{display:inline-block;width:15px;height:15px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.find{list-style:none;margin:0 0 14px;padding:0}.find li{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px 10px 48px;margin-bottom:8px;position:relative;min-height:52px}
+.find li:before{content:"?";position:absolute;left:11px;top:10px;width:27px;height:27px;line-height:27px;border-radius:50%;text-align:center;font-weight:700;background:var(--line);color:#fff}
+.find .yes{border-color:var(--good);background:var(--goodbg)}.find .yes:before{content:"★";background:var(--good)}
+.find b{display:block}.find .new{outline:4px solid #f7b500}
+.toast{position:sticky;top:56px;z-index:4}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;margin:0 0 8px}.row .seg{margin:0;gap:6px;flex-wrap:nowrap}.row .seg button{min-height:46px;min-width:0;padding:2px 4px;font-size:.98rem;line-height:1.15}
+.cmp{width:100%;border-collapse:collapse;background:#fff;margin:0 0 14px;font-size:1rem;line-height:1.35}.cmp th,.cmp td{border:1.5px solid var(--line);padding:8px;text-align:left;vertical-align:top}.cmp thead th{background:var(--ink);color:#fff}
+.dots.d7{grid-template-columns:repeat(7,1fr)}
+</style>
+</head>
+<body>
+<header><h1>Work of a Weight and a Spring</h1></header>
+<nav><div role="tablist" aria-label="Activities">
+<button role="tab" data-t="weight">Weight</button><button role="tab" data-t="spring">Spring</button>
+</div></nav>
+<main><div class="fig" id="fig"></div><section class="panel" id="panel"></section></main>
+<footer>Dynamics by SaraLKY. Chapter 4: work of a weight and a spring.</footer>
+<script>
+const KEY='weightSpring';
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI,lim=(x,a,b)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x);
+const m=s=>`<span class="m">${s}</span>`,PEN='stroke="#14213d" stroke-width="2"';
+const txt=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const VW=400;let VH=290,label='';
+$('#fig').innerHTML='<div id="art"></div><div id="touch"></div>';
+const show=b=>$('#art').innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${label}">${b}${fx()}</svg>`;
+// finger or mouse position in drawing units
+const where=e=>{const s=$('#art svg'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[p.x,p.y]};
+let down=()=>false,move=()=>{},up=()=>{},held=false;
+$('#touch').addEventListener('pointerdown',e=>{held=down(...where(e))!==false;if(held)$('#touch').setPointerCapture(e.pointerId)});
+$('#touch').addEventListener('pointermove',e=>{if(held)move(...where(e))});
+['pointerup','pointercancel'].forEach(t=>$('#touch').addEventListener(t,()=>{if(held){held=false;up()}}));
+let tick=()=>{},tab='';
+let last=0;const frame=t=>{const dt=Math.min(.033,(t-(last||t))/1000);last=t;if(party>0)party-=dt;tick(dt);requestAnimationFrame(frame)};
+
+// ---------- discoveries ----------
+let party=0,found={};
+try{found=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const fx=()=>{if(party<=0)return '';let s='';const k=1-party/2;for(let i=0;i<34;i++){const x=(i*73)%400,y=((i*47)%150)+k*240-90;s+=`<rect x="${x}" y="${y}" width="8" height="8" rx="1" fill="${['#e23b3b','#f7b500','#1717c9','#1c8a4b','#d14fb0'][i%5]}" transform="rotate(${i*40+k*400} ${x} ${y})"/>`}return s};
+const list=(L,id='')=>{const n=L.filter(x=>found[x[0]]).length;$('#count').textContent=n===L.length?'You found them all!':`${n} of ${L.length} found`;$('#find').innerHTML=L.map(([k,d,g])=>found[k]?`<li class="yes ${k===id?'new':''}"><b>${d}</b>${g}</li>`:`<li>${d}</li>`).join('')};
+function hit(L,k){if(found[k])return;found[k]=1;try{localStorage.setItem(KEY,JSON.stringify(found))}catch(e){}party=2;list(L,k);const f=$('#fb'),g=L.find(x=>x[0]===k);f.className='fb good toast';f.innerHTML=`<b>★ Discovery!</b> ${g[2]}`;clearTimeout(hit.t);hit.t=setTimeout(()=>{f.className='fb';f.innerHTML=''},9000)}
+const FB='<div class="fb" id="fb" role="status"></div>',FIND='<h2>Things to discover</h2><p id="count"></p><ul class="find" id="find"></ul><button class="btn wide" id="wipe">Hide the discoveries again</button>';
+const wipe=L=>$('#wipe').onclick=()=>{L.forEach(x=>delete found[x[0]]);try{localStorage.setItem(KEY,JSON.stringify(found))}catch(e){}list(L)};
+const press=(id,on)=>$(id).setAttribute('aria-pressed',!!on);
+
+const COL={T:'#1c9a50',g:'#2f55e0',e:'#d6336c',F:'#7a45c9',f:'#e07b00'},CP='#0a7a3c',CN='#c81e1e',CZ='#5b3fc4';
+const tsp=(a,b='')=>`<tspan class="it">${a}</tspan>${b?`<tspan dy="5" font-size="14">${b}</tspan>`:''}`;
+function arrow(x,y,ux,uy,L,c,w=6){const X=x+ux*L,Y=y+uy*L,h=Math.min(16,L*.6),px=-uy,py=ux;return `<path d="M${x} ${y}L${X-ux*h*.8} ${Y-uy*h*.8}" stroke="${c}" stroke-width="${w}"/><path d="M${X} ${Y}L${X-ux*h+px*h*.55} ${Y-uy*h+py*h*.55}L${X-ux*h-px*h*.55} ${Y-uy*h-py*h*.55}Z" fill="${c}"/>`}
+// ---------- people and things ----------
+function man(x,y,hx,hy,o={}){const w=o.walk?Math.sin(o.walk)*13:9,l=o.lean||0,sx=x+l,sy=y-62;
+ return `<g fill="none" stroke="#14213d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M${x} ${y-34}L${x+w} ${y-2}M${x} ${y-34}L${x-w} ${y-2}"/><path d="M${x} ${y-34}L${sx} ${sy}" stroke="${o.c||'#d14fb0'}" stroke-width="16"/><path d="M${sx} ${sy+2}L${hx} ${hy}"/>${o.h2?`<path d="M${sx} ${sy+2}L${o.h2[0]} ${o.h2[1]}"/>`:''}</g><circle cx="${sx+l*.4}" cy="${sy-22}" r="13" fill="#ffd9b0" ${PEN}/><circle cx="${sx+l*.4+(o.face||1)*5}" cy="${sy-24}" r="2"/>${o.sweat?[0,1,2].map(i=>{const t=(o.sweat*1.6+i/3)%1;return `<path d="M${sx-14-t*14} ${sy-34+i*9+t*8}q-4 6 0 8q4 -2 0 -8" fill="#39a7e8"/>`}).join(''):''}`}
+const box=(x,y,a=0,c='#f0a63a',w=46,h=36)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" fill="${c}" ${PEN}/><path d="M${-w/2} ${-h/6}H${w/2}M0 ${-h/2}V${-h/6}" stroke="#14213d" stroke-width="1.5"/></g>`;
+const sky=(c='#e4f1fb',g='#cfd9e6',y=236)=>`<rect width="400" height="300" fill="${c}"/><path d="M0 ${y}H400V300H0Z" fill="${g}"/><path d="M0 ${y}H400" stroke="#14213d" stroke-width="3"/>`;
+
+const rect=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${c}" ${o}/>`;
+const coil=(x0,y0,x1,y1,n=8,r=9,c='#d6336c')=>{const L=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/L,uy=(y1-y0)/L;let z=`M${x0} ${y0}`;for(let i=0;i<n*2;i++){const q=L*(i+.5)/(n*2),k=i%2?r:-r;z+=`L${x0+ux*q-uy*k} ${y0+uy*q+ux*k}`}return `<path d="${z}L${x1} ${y1}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`};
+const ubar=(v,y,name)=>{const w=lim(v,-1,1)*150;return rect(42,y,316,28,'#fff',`rx="8" ${PEN}`)+rect(w<0?200+w:200,y+4,Math.abs(w),20,w<0?CN:CP)+`<path d="M200 ${y-5}V${y+33}" stroke="#14213d" stroke-width="3"/>`+(Math.abs(w)<2.5?`<circle cx="200" cy="${y+14}" r="7" fill="${CZ}"/>`:'')+txt(20,y+14,'−')+txt(380,y+14,'+')+txt(w>1?121:279,y+14,name)};
+const face=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${PEN}/><circle cx="${x-r*.35}" cy="${y-r*.15}" r="2.4"/><circle cx="${x+r*.35}" cy="${y-r*.15}" r="2.4"/><path d="M${x-r*.35} ${y+r*.3}q${r*.35} ${r*.35} ${r*.7} 0" fill="none" stroke="#14213d" stroke-width="2"/>`;
+const tag=(c,t)=>`<span class="${c}">${t}</span>`,word=u=>Math.abs(u)<.02?tag('z','= 0'):u>0?tag('p','is positive'):tag('n','is negative');
+// ---------- weight ----------
+const DW=[
+ ['down','Get positive work from the weight.','The ball moved down, the same way as the weight. The weight helped the motion.'],
+ ['up','Get negative work from the weight.','The ball moved up, against the weight. Lifting always gives negative work of the weight.'],
+ ['side','Move the ball far but keep the work at zero.','Sideways motion is perpendicular to the weight. Only the height counts.'],
+ ['trip','Take a long trip, then come back to the height of 1.','The ups and downs cancelled. The path does not matter. Only the start height and the end height matter.']];
+let P={x:130,y:140},Q={x:130,y:140},way=[],len=0,hold=false;
+function wDraw(){
+ const dz=P.y-Q.y,u=-dz/100;               // height difference on the picture. Up is positive
+ let g=rect(0,0,400,310,'#e4f1fb')+`<path d="M0 262L70 190L130 232L220 150L300 226L350 196L400 240V310H0Z" fill="#cfe3d6"/>`+rect(0,256,400,54,'#a5d68f');
+ g+=arrow(26,256,0,-1,232,'#14213d',3)+txt(26,14,tsp('z'));
+ g+=`<path d="M26 ${P.y}H392M26 ${Q.y}H392" stroke="#14213d" stroke-width="1.5" stroke-dasharray="5 6"/>`;
+ if(way.length>1)g+=`<path d="M${way.map(p=>p.map(v=>v.toFixed(0)).join(' ')).join('L')}" fill="none" stroke="#8f9bb0" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/>`;
+ g+=`<circle cx="${P.x}" cy="${P.y}" r="17" fill="#fff" stroke="#8f9bb0" stroke-width="3" stroke-dasharray="4 4"/>`+txt(P.x,P.y,'1','sm');
+ if(Math.abs(dz)>3){const c=u>0?CP:CN,s=dz>0?-1:1;g+=arrow(352,P.y,0,s,Math.abs(dz),c,6)+txt(372,(P.y+Q.y)/2,'Δ'+tsp('z'))}
+ const near=Math.abs(P.y-Q.y)<20;g+=txt(44,P.y-11+(near&&P.y>Q.y?22:0),tsp('z','1'))+txt(44,Q.y-11+(near&&Q.y>=P.y?22:0),tsp('z','2'));
+ g+=face(Q.x,Q.y,17,'#f7b500')+arrow(Q.x,Q.y+17,0,1,44,COL.g,5)+txt(Q.x+20,Q.y+52,tsp('W'));
+ show(g+ubar(u,272,'work, '+tsp('U','w')))}
+function wText(){
+ const u=(Q.y-P.y)/100;$('#eq').innerHTML=`<i>U</i><sub>w</sub> = −<i>W</i>(<i>z</i><sub>2</sub> − <i>z</i><sub>1</sub>) ${word(u)}`;
+ $('#say').innerHTML=Math.abs(u)<.02?(len<10?'The ball has not moved yet.':'2 is at the same height as 1. <b>The weight did zero work in total.</b>'):u>0?'2 is lower than 1. <b class="pos">The ball went down with the weight.</b>':'2 is higher than 1. <b class="neg">The ball went up against the weight.</b>'}
+function weightTab(){
+ VH=310;label='A ball that can be moved up, down and sideways with its weight arrow';way=[[P.x,P.y]];
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the ball anywhere.</b> Watch the work done by the weight.</p><div class="eq m" id="eq" style="font-size:1.35rem"></div><p class="say" id="say"></p>${FB}<div class="seg"><button id="here">Make this the new 1</button><button id="back">Start again</button></div>${FIND}`;
+ const zero=()=>{way=[[Q.x,Q.y]];len=0;wText()};
+ $('#here').onclick=()=>{P={...Q};zero()};$('#back').onclick=()=>{P={x:130,y:140};Q={...P};zero()};
+ down=(x,y)=>Math.hypot(x-Q.x,y-Q.y)<50;
+ move=(x,y)=>{y=lim(y,34,212);if(Math.abs(y-P.y)<5)y=P.y;const X=lim(x,66,330),d=Math.hypot(X-Q.x,y-Q.y);len+=d;Q={x:X,y};if(d>1){way.push([X,y]);if(way.length>400)way.shift()}wText()};
+ up=()=>{const u=(Q.y-P.y)/100,hi=Math.max(...way.map(p=>Math.abs(p[1]-P.y)));if(u>.25)hit(DW,'down');else if(u<-.25)hit(DW,'up');else if(Math.abs(u)<.02){if(hi<16&&Math.abs(Q.x-P.x)>90)hit(DW,'side');else if(hi>40&&len>240)hit(DW,'trip')}};
+ tick=wDraw;wText();list(DW);wipe(DW)}
+
+// ---------- spring ----------
+const DS=[
+ ['pull','Start at the natural length. Get negative work by stretching.','The block moves out but the spring pulls back. The spring works against the motion.'],
+ ['push','Start at the natural length. Now get negative work the other way.','Squeezing gives negative work too. The spring always wants its natural length back.'],
+ ['home','Get positive work from the spring.','The spring moved towards its natural length. It gave its stored energy to the block.'],
+ ['even','Start stretched. End squeezed. Make the total work zero.','The spring helped first, then resisted by the same amount. Equal stretch and squeeze give zero.']];
+const S0=218,SM=112;let s1=0,s2=0;
+const Us=()=>((s1*s1)-(s2*s2))/(SM*SM);
+function sDraw(){
+ const x=S0+s2,fy=118,gy=208,k=.46;let g=rect(0,0,400,340,'#fff')+rect(0,0,400,140,'#fdf0dc')+rect(0,fy,400,22,'#d9b98c')+rect(0,36,26,82,'#8f9bb0',PEN)+`<path d="M0 ${fy}H400" stroke="#14213d" stroke-width="3"/>`;
+ g+=`<path d="M${S0} 22V288" stroke="#d90f0f" stroke-width="2" stroke-dasharray="6 5"/>`+txt(S0,12,'natural length, '+tsp('s')+' = 0','sm');
+ g+=coil(26,fy-28,x-24,fy-28,9,13)+`<g>${box(x,fy-23,0,'#f0a63a',48,44)}</g>`;
+ g+=`<path d="M${S0+s1} ${fy-52}V${fy+22}" stroke="#14213d" stroke-width="2" stroke-dasharray="3 4"/>`+txt(S0+s1,fy+12,'1','sm');
+ if(Math.abs(s2-s1)>14)g+=txt(x,fy+12,'2','sm');
+ if(Math.abs(s2)>4)g+=arrow(x,fy-58,-Math.sign(s2),0,16+Math.abs(s2)*.6,COL.e,6)+txt(x-Math.sign(s2)*(34+Math.abs(s2)*.6),fy-58,tsp('F','s'));
+ // force graph under the block. The s axis lines up with the block above
+ const F=s=>gy+s*k;                         // pulling back is drawn below the axis
+ const part=(a,b)=>{if(Math.abs(b-a)<1)return'';const helps=(a+b)/2*(b-a)<0;return `<path d="M${S0+a} ${gy}L${S0+a} ${F(a)}L${S0+b} ${F(b)}L${S0+b} ${gy}Z" fill="${helps?CP:CN}" opacity=".45"/>`};
+ g+=s1*s2<0?part(s1,0)+part(0,s2):part(s1,s2);
+ g+=`<path d="M${S0-SM-14} ${gy}H${S0+SM+18}" stroke="#14213d" stroke-width="2.5"/><path d="M${S0-SM} ${F(-SM)}L${S0+SM} ${F(SM)}" stroke="${COL.e}" stroke-width="4"/>`+txt(S0+SM+32,gy,tsp('s'))+txt(62,164,tsp('F','s')+' graph','','middle');
+ g+=`<path d="M${x} ${fy+24}V${F(s2)}" stroke="#8f9bb0" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="${x}" cy="${F(s2)}" r="7" fill="${COL.e}" ${PEN}/>`;
+ show(g+ubar(Us(),300,'work, '+tsp('U','s')))}
+function sText(){
+ const u=Us();$('#eq').innerHTML=`<i>U</i><sub>s</sub> = −(½<i>ks</i><sub>2</sub><sup>2</sup> − ½<i>ks</i><sub>1</sub><sup>2</sup>) ${word(u)}`;
+ $('#say').innerHTML=Math.abs(s2-s1)<2?'The block is still at 1.':Math.abs(u)<.02?'2 is as far from the natural length as 1. <b>The green area and the red area are equal.</b>':u>0?'2 is closer to the natural length. <b class="pos">The spring helped the motion.</b>':'2 is further from the natural length. <b class="neg">The spring resisted the motion.</b>'}
+function springTab(){
+ VH=340;label='A block on a spring with a force graph below';s1=s2=0;
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the block.</b> The shaded area is the work done by the spring.</p><div class="eq m" id="eq" style="font-size:1.25rem"></div><p class="say" id="say"></p>${FB}<div class="seg"><button id="a">Start stretched</button><button id="b">Start at 0</button><button id="c">Start squeezed</button></div><p><b>Green:</b> the spring helps the motion. <b>Red:</b> the spring resists it.</p>${FIND}`;
+ const at=(q,v)=>$(q).onclick=()=>{s1=s2=v;sText()};at('#a',85);at('#b',0);at('#c',-85);
+ let dx=0;down=(x,y)=>{dx=x-(S0+s2);return y<140&&Math.abs(dx)<48};
+ move=x=>{s2=lim(x-dx-S0,-SM,SM);for(const q of[0,s1,-s1])if(Math.abs(s2-q)<4)s2=q;sText()};
+ up=()=>{const u=Us();if(Math.abs(s1)<2){if(s2>30)hit(DS,'pull');if(s2<-30)hit(DS,'push')}else if(u>.15)hit(DS,'home');else if(s1>0&&s2===-s1)hit(DS,'even')};
+ tick=sDraw;sText();list(DS);wipe(DS)}
+const TABS={weight:weightTab,spring:springTab};
+function start(t){tab=t;party=0;clearTimeout(hit.t);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS[t]();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>start(b.dataset.t));
+start(location.hash==='#spring'?'spring':'weight');requestAnimationFrame(frame);
+</script>
+</body>
+</html>
